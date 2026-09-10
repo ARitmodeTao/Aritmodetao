@@ -13,11 +13,21 @@ import Stripe from "stripe";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
+// Emails con acceso total sin pasar por Stripe (cuentas de administración:
+// Bea y su hermana). Añade aquí cualquier otro email que necesite el mismo
+// bypass en el futuro.
+const ADMIN_EMAILS = ["delabrusse@hotmail.com", "melonandco@hotmail.com"];
+
 export default async function handler(req, res) {
   const email = req.method === "POST" ? (req.body || {}).email : req.query.email;
 
   if (!email || !email.includes("@")) {
     return res.status(400).json({ error: "Email no válido" });
+  }
+
+  // Bypass de administración: acceso total, sin consultar Stripe.
+  if (ADMIN_EMAILS.includes(email.trim().toLowerCase())) {
+    return res.status(200).json({ premium: true, accesoCompleto: true, recorridosComprados: [] });
   }
 
   try {
