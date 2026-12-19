@@ -190,7 +190,6 @@ const ESTACIONES_LONGEVIDAD = [
     tipo: "practica",
     titulo: "Sostener el cielo",
     sub: "1er Brocado",
-    free: true,
     icono: "1",
     duracion: "12 min",
     videoId: "taiXhmdVRtM",
@@ -206,7 +205,6 @@ const ESTACIONES_LONGEVIDAD = [
     tipo: "practica",
     titulo: "Tensar el arco",
     sub: "2º Brocado · El arquero",
-    free: true,
     icono: "2",
     duracion: "14 min",
     videoId: "keBZp4QRcmY",
@@ -222,7 +220,6 @@ const ESTACIONES_LONGEVIDAD = [
     tipo: "practica",
     titulo: "Separar cielo y tierra",
     sub: "3er Brocado",
-    free: true,
     icono: "3",
     duracion: "11 min",
     videoId: "WpAdSBSRpZc",
@@ -238,7 +235,6 @@ const ESTACIONES_LONGEVIDAD = [
     tipo: "practica",
     titulo: "Puños y mirada feroz",
     sub: "4º Brocado",
-    free: true,
     icono: "4",
     duracion: "10 min",
     videoId: "U3Lr3K5lHLo",
@@ -353,7 +349,6 @@ const ESTACIONES_MENSTRUACION = [
     tipo: "practica",
     titulo: "Ventanas del rostro",
     sub: "Paso 1 · Automasaje",
-    free: true,
     icono: "1",
     duracion: "8-10 min",
     videoId: "-c9VNzSdMbo",
@@ -606,7 +601,6 @@ const ESTACIONES_RETENCION = [
     tipo: "practica",
     titulo: "Ventanas del rostro",
     sub: "Paso 1 · Automasaje",
-    free: true,
     icono: "1",
     duracion: "8 min",
     videoId: "-c9VNzSdMbo",
@@ -857,7 +851,6 @@ const ESTACIONES_ENERGIA = [
     tipo: "practica",
     titulo: "Ventanas del rostro",
     sub: "Paso 1 · Automasaje energizante",
-    free: true,
     icono: "1",
     duracion: "10 min",
     videoId: "-c9VNzSdMbo",
@@ -1101,7 +1094,6 @@ const ESTACIONES_VITALIDAD = [
     tipo: "practica",
     titulo: "Ventanas del rostro",
     sub: "Paso 1 · Automasaje",
-    free: true,
     icono: "1",
     duracion: "10 min",
     videoId: "-c9VNzSdMbo",
@@ -1346,7 +1338,6 @@ const ESTACIONES_IRA = [
     tipo: "practica",
     titulo: "Ventanas del rostro",
     sub: "Paso 1 · Automasaje calmante",
-    free: true,
     icono: "1",
     duracion: "8 min",
     videoId: "-c9VNzSdMbo",
@@ -1592,7 +1583,6 @@ const ESTACIONES_DIGESTION = [
     tipo: "practica",
     titulo: "Ventanas del rostro",
     sub: "Paso 1 · Automasaje digestivo",
-    free: true,
     icono: "1",
     duracion: "10 min",
     videoId: "-c9VNzSdMbo",
@@ -1837,7 +1827,6 @@ const ESTACIONES_LONGEVIDAD_FR = [
     tipo: "practica",
     titulo: "Soutenir le ciel",
     sub: "1er Brocart",
-    free: true,
     icono: "1",
     duracion: "12 min",
     videoId: "taiXhmdVRtM",
@@ -1853,7 +1842,6 @@ const ESTACIONES_LONGEVIDAD_FR = [
     tipo: "practica",
     titulo: "Tendre l'arc",
     sub: "2e Brocart · L'archer",
-    free: true,
     icono: "2",
     duracion: "14 min",
     videoId: "keBZp4QRcmY",
@@ -1869,7 +1857,6 @@ const ESTACIONES_LONGEVIDAD_FR = [
     tipo: "practica",
     titulo: "Séparer le ciel et la terre",
     sub: "3e Brocart",
-    free: true,
     icono: "3",
     duracion: "11 min",
     videoId: "WpAdSBSRpZc",
@@ -1885,7 +1872,6 @@ const ESTACIONES_LONGEVIDAD_FR = [
     tipo: "practica",
     titulo: "Poings et regard féroce",
     sub: "4e Brocart",
-    free: true,
     icono: "4",
     duracion: "10 min",
     videoId: "U3Lr3K5lHLo",
@@ -1999,7 +1985,6 @@ const ESTACIONES_ENERGIA_FR = [
     tipo: "practica",
     titulo: "Fenêtres du visage",
     sub: "Étape 1 · Automassage énergisant",
-    free: true,
     icono: "1",
     duracion: "10 min",
     videoId: "-c9VNzSdMbo",
@@ -2171,7 +2156,6 @@ const ESTACIONES_VITALIDAD_FR = [
     tipo: "practica",
     titulo: "Fenêtres du visage",
     sub: "Étape 1 · Automassage",
-    free: true,
     icono: "1",
     duracion: "10 min",
     videoId: "-c9VNzSdMbo",
@@ -2329,7 +2313,6 @@ const ESTACIONES_RETENCION_FR = [
     tipo: "practica",
     titulo: "Fenêtres du visage",
     sub: "Étape 1 · Automassage",
-    free: true,
     icono: "1",
     duracion: "8 min",
     videoId: "-c9VNzSdMbo",
@@ -2486,7 +2469,6 @@ const ESTACIONES_IRA_FR = [
     tipo: "practica",
     titulo: "Fenêtres du visage",
     sub: "Étape 1 · Automassage apaisant",
-    free: true,
     icono: "1",
     duracion: "8 min",
     videoId: "-c9VNzSdMbo",
@@ -2642,7 +2624,6 @@ const ESTACIONES_DIGESTION_FR = [
     tipo: "practica",
     titulo: "Fenêtres du visage",
     sub: "Étape 1 · Automassage digestif",
-    free: true,
     icono: "1",
     duracion: "10 min",
     videoId: "-c9VNzSdMbo",
@@ -2799,7 +2780,6 @@ const ESTACIONES_MENSTRUACION_FR = [
     tipo: "practica",
     titulo: "Fenêtres du visage",
     sub: "Étape 1 · Automassage",
-    free: true,
     icono: "1",
     duracion: "8-10 min",
     videoId: "-c9VNzSdMbo",
@@ -3378,13 +3358,13 @@ const TRADUCCIONES = {
     paso3: "Practica guiada en vídeo y audio, en español o francés.",
     paso4: "Vuelve cuando quieras — 15-20 minutos al día, sostenidos en el tiempo, marcan la diferencia.",
     gratisTitulo: "Empieza gratis",
-    gratisAviso: "Los Fundamentos completos, los 4 primeros Brocados de Longevidad, y la introducción + primera sesión de cualquier otro recorrido — todo esto, sin pagar nada.",
+    gratisAviso: "Fundamentos completo y la introducción de cada recorrido: gratis, sin pagar nada.",
     gratisCta: "Pruébalo ahora mismo y descubre qué más puedes desbloquear más abajo ↓",
     comparativaTitulo: "Elige cómo acceder",
     proximamente: "Próximamente",
     planGratisTitulo: "Gratis",
     planGratisPrecio: "0 €",
-    planGratisDesc: "La introducción y la 1ª sesión de cada recorrido, siempre disponibles.",
+    planGratisDesc: "Fundamentos completo y la introducción de cada recorrido, siempre disponibles.",
     planRecorridoTitulo: "Un recorrido",
     planRecorridoPrecio: "19,90 € pago único",
     planRecorridoDesc: "Acceso de por vida a un recorrido completo, a tu elección.",
@@ -3448,9 +3428,12 @@ const TRADUCCIONES = {
     disclaimerFooter: "Contenido preventivo y educativo. No sustituye diagnóstico ni tratamiento médico.",
     loadingProgress: "Cargando tu progreso…",
     journeyLabel: "Recorrido",
-    freeDisclaimer: "La introducción y la 1ª práctica son gratis. Desbloquea el resto con este recorrido o con un pack: pago único, sin suscripción.",
+    freeDisclaimer: "La introducción es gratis. Desbloquea las prácticas con este recorrido o con un pack: pago único, sin suscripción.",
     markCompleted: "Marcar sesión como completada",
-    premiumContentTitle: (titulo) => `"${titulo}" es contenido Premium`,
+    premiumContentTitle: (titulo) => `Desbloquea «${titulo}»`,
+    desbloquearBoton: "Desbloquear",
+    desbloquearFinalTitulo: "Desbloquea el recorrido completo",
+    desbloquearFinalTexto: "Todas las prácticas guiadas, con pago único y para siempre.",
     premiumDesc: "Desbloquea todos los recorridos completos, con audio guiado y seguimiento de tu progreso.",
     premiumFeatures: ["Todos los recorridos y sesiones", "Audio guiado por Bea", "Contenido siempre actualizado"],
     premiumCta: "Hazte Premium — 6,99 € / mes",
@@ -3502,13 +3485,13 @@ const TRADUCCIONES = {
     paso3: "Pratique guidée en vidéo et audio, en espagnol ou en français.",
     paso4: "Reviens quand tu veux — 15-20 minutes par jour, pratiquées régulièrement, font la différence.",
     gratisTitulo: "Commence gratuitement",
-    gratisAviso: "Les Fondamentaux complets, les 4 premiers Brocarts de Longévité, et l'introduction + la 1ère séance de n'importe quel autre parcours — tout cela, sans rien payer.",
+    gratisAviso: "Les Fondamentaux complets et l'introduction de chaque parcours : gratuits, sans rien payer.",
     gratisCta: "Essaie dès maintenant et découvre ce que tu peux débloquer plus bas ↓",
     comparativaTitulo: "Choisis ton accès",
     proximamente: "Bientôt",
     planGratisTitulo: "Gratuit",
     planGratisPrecio: "0 €",
-    planGratisDesc: "L'introduction et la 1ère séance de chaque parcours, toujours disponibles.",
+    planGratisDesc: "Les Fondamentaux complets et l'introduction de chaque parcours, toujours disponibles.",
     planRecorridoTitulo: "Un parcours",
     planRecorridoPrecio: "19,90 € paiement unique",
     planRecorridoDesc: "Accès à vie à un parcours complet, au choix.",
@@ -3572,9 +3555,12 @@ const TRADUCCIONES = {
     disclaimerFooter: "Contenu préventif et éducatif. Ne remplace pas un diagnostic ou un traitement médical.",
     loadingProgress: "Chargement de votre progression…",
     journeyLabel: "Parcours",
-    freeDisclaimer: "L'introduction et la 1re pratique sont gratuites. Débloque la suite avec ce parcours ou avec un pack : paiement unique, sans abonnement.",
+    freeDisclaimer: "L'introduction est gratuite. Débloque les pratiques avec ce parcours ou avec un pack : paiement unique, sans abonnement.",
     markCompleted: "Marquer la séance comme terminée",
-    premiumContentTitle: (titulo) => `« ${titulo} » est un contenu Premium`,
+    premiumContentTitle: (titulo) => `Débloque « ${titulo} »`,
+    desbloquearBoton: "Débloquer",
+    desbloquearFinalTitulo: "Débloque le parcours complet",
+    desbloquearFinalTexto: "Toutes les pratiques guidées, en paiement unique et pour toujours.",
     premiumDesc: "Débloquez tous les parcours complets, avec audio guidé et suivi de votre progression.",
     premiumFeatures: ["Tous les parcours et séances", "Audio guidé par Bea", "Contenu toujours mis à jour"],
     premiumCta: "Devenir Premium — 6,99 € / mois",
@@ -3626,13 +3612,13 @@ const TRADUCCIONES = {
     paso3: "Guided practice in video and audio, in Spanish or French.",
     paso4: "Come back whenever you like — 15-20 minutes a day, practiced consistently, make the difference.",
     gratisTitulo: "Start for free",
-    gratisAviso: "The complete Fundamentals, the first 4 Longevity Brocades, and the introduction + first session of any other journey — all free, no payment needed.",
+    gratisAviso: "The complete Fundamentals and the introduction of every journey: free, no payment needed.",
     gratisCta: "Try it now and see what else you can unlock below ↓",
     comparativaTitulo: "Choose how to access",
     proximamente: "Coming soon",
     planGratisTitulo: "Free",
     planGratisPrecio: "€0",
-    planGratisDesc: "The introduction and 1st session of every journey, always available.",
+    planGratisDesc: "The complete Fundamentals and the introduction of every journey, always available.",
     planRecorridoTitulo: "One journey",
     planRecorridoPrecio: "€19.90 one-time",
     planRecorridoDesc: "Lifetime access to one complete journey of your choice.",
@@ -3694,9 +3680,12 @@ const TRADUCCIONES = {
     disclaimerFooter: "Preventive and educational content. Not a substitute for medical diagnosis or treatment.",
     loadingProgress: "Loading your progress…",
     journeyLabel: "Journey",
-    freeDisclaimer: "The introduction and 1st practice are free. Unlock the rest with this journey or a pack: one-time payment, no subscription.",
+    freeDisclaimer: "The introduction is free. Unlock the practices with this journey or a pack: one-time payment, no subscription.",
     markCompleted: "Mark session as completed",
-    premiumContentTitle: (titulo) => `"${titulo}" is Premium content`,
+    premiumContentTitle: (titulo) => `Unlock "${titulo}"`,
+    desbloquearBoton: "Unlock",
+    desbloquearFinalTitulo: "Unlock the complete journey",
+    desbloquearFinalTexto: "All guided practices, one-time payment, yours forever.",
     premiumDesc: "Unlock all complete journeys, with guided audio and progress tracking.",
     premiumFeatures: ["All journeys and sessions", "Audio guided by Bea", "Always up-to-date content"],
     premiumCta: "Go Premium — €6.99 / month",
@@ -3748,13 +3737,13 @@ const TRADUCCIONES = {
     paso3: "Geführte Praxis in Video und Audio, auf Spanisch oder Französisch.",
     paso4: "Komm zurück, wann du willst — 15-20 Minuten täglich, dauerhaft praktiziert, machen den Unterschied.",
     gratisTitulo: "Kostenlos starten",
-    gratisAviso: "Die vollständigen Grundlagen, die ersten 4 Brokate von Langlebigkeit, und die Einführung + 1. Sitzung jedes anderen Programms — alles kostenlos.",
+    gratisAviso: "Die kompletten Grundlagen und die Einführung jedes Programms: kostenlos, ohne Zahlung.",
     gratisCta: "Probier es gleich aus und entdecke, was du weiter unten freischalten kannst ↓",
     comparativaTitulo: "Wähle deinen Zugang",
     proximamente: "Demnächst",
     planGratisTitulo: "Kostenlos",
     planGratisPrecio: "0 €",
-    planGratisDesc: "Die Einführung und die 1. Sitzung jedes Programms, immer verfügbar.",
+    planGratisDesc: "Die kompletten Grundlagen und die Einführung jedes Programms, immer verfügbar.",
     planRecorridoTitulo: "Ein Programm",
     planRecorridoPrecio: "19,90 € einmalig",
     planRecorridoDesc: "Lebenslanger Zugang zu einem vollständigen Programm deiner Wahl.",
@@ -3816,9 +3805,12 @@ const TRADUCCIONES = {
     disclaimerFooter: "Präventiver und pädagogischer Inhalt. Kein Ersatz für ärztliche Diagnose oder Behandlung.",
     loadingProgress: "Dein Fortschritt wird geladen…",
     journeyLabel: "Programm",
-    freeDisclaimer: "Die Einführung und die 1. Übung sind kostenlos. Schalte den Rest mit diesem Programm oder einem Paket frei: Einmalzahlung, kein Abo.",
+    freeDisclaimer: "Die Einführung ist kostenlos. Schalte die Übungen mit diesem Programm oder einem Paket frei: Einmalzahlung, kein Abo.",
     markCompleted: "Sitzung als abgeschlossen markieren",
-    premiumContentTitle: (titulo) => `„${titulo}" ist Premium-Inhalt`,
+    premiumContentTitle: (titulo) => `„${titulo}" freischalten`,
+    desbloquearBoton: "Freischalten",
+    desbloquearFinalTitulo: "Das ganze Programm freischalten",
+    desbloquearFinalTexto: "Alle geführten Übungen, Einmalzahlung, für immer.",
     premiumDesc: "Schalte alle vollständigen Programme frei, mit geführtem Audio und Fortschrittsverfolgung.",
     premiumFeatures: ["Alle Programme und Sitzungen", "Audio-Anleitung von Bea", "Immer aktualisierte Inhalte"],
     premiumCta: "Premium werden — 6,99 € / Monat",
@@ -3855,8 +3847,8 @@ function SelectorIdioma({ idioma, onCambiar, oscuro }) {
         <button
           key={code}
           onClick={() => onCambiar(code)}
-          className="text-[10px] px-2 py-1 rounded-full border uppercase"
-          style={{
+          className="px-2 py-1 rounded-full border uppercase"
+          style={{ fontSize: 10,
             fontFamily: "system-ui",
             fontWeight: idioma === code ? 700 : 400,
             borderColor: idioma === code ? "#C9912A" : oscuro ? "rgba(246,241,228,0.3)" : "#D8CBA8",
@@ -4083,6 +4075,10 @@ export default function QigongApp() {
                 premium={moduloDesbloqueado(moduloActivo.id)}
                 t={t}
                 onAbrir={abrirEstacion}
+                onComprar={() => {
+                  setActiva({ titulo: moduloActivo.titulo });
+                  setVista("paywall");
+                }}
                 onVolver={() => setVista("modulos")}
               />
             )}
@@ -4622,8 +4618,8 @@ function Modulos({ modulos, proximos, completadas, premium, onAbrir, onAbrirComo
                     {p.titulo}
                   </p>
                   <span
-                    className="text-[9.5px] px-2 py-1 rounded-full uppercase tracking-wide shrink-0"
-                    style={{ background: "#EFEAE0", color: "#9A8158", fontFamily: "system-ui" }}
+                    className="px-2 py-1 rounded-full uppercase tracking-wide shrink-0"
+                    style={{ fontSize: 9.5, background: "#EFEAE0", color: "#9A8158", fontFamily: "system-ui" }}
                   >
                     {t.soon}
                   </span>
@@ -4633,7 +4629,7 @@ function Modulos({ modulos, proximos, completadas, premium, onAbrir, onAbrirComo
           </div>
         )}
 
-        <p className="text-[10.5px] text-center mt-8 leading-snug" style={{ color: "#B0A483", fontFamily: "system-ui" }}>
+        <p className="text-center mt-8 leading-snug" style={{ fontSize: 10.5, color: "#B0A483", fontFamily: "system-ui" }}>
           {t.disclaimerFooter}
         </p>
       </div>
@@ -4644,20 +4640,34 @@ function Modulos({ modulos, proximos, completadas, premium, onAbrir, onAbrirComo
 // ---------------------------------------------------------------------
 // Pantalla: Recorrido (el camino con nodos)
 // ---------------------------------------------------------------------
-function Recorrido({ modulo, completadas, premium, onAbrir, onVolver, t }) {
+function Recorrido({ modulo, completadas, premium, onAbrir, onVolver, onComprar, t }) {
   const estaciones = modulo.estaciones;
+  // Botón de compra visible: solo si quedan sesiones bloqueadas
+  const mostrarCompra = !premium && estaciones.some((e) => !e.free);
   return (
     <div className="pb-12">
       <div
         className="px-6 pt-10 pb-7 relative"
         style={{ background: "linear-gradient(180deg,#16243C 0%,#1B2A4A 100%)" }}
       >
-        <button onClick={onVolver} className="flex items-center gap-1 mb-4">
-          <ChevronLeft size={16} color="#C9912A" />
-          <span className="text-[12px]" style={{ color: "#C9912A", fontFamily: "system-ui" }}>
-            {t.myJourneys}
-          </span>
-        </button>
+        <div className="flex items-center justify-between gap-3 mb-4">
+          <button onClick={onVolver} className="flex items-center gap-1">
+            <ChevronLeft size={16} color="#C9912A" />
+            <span className="text-[12px]" style={{ color: "#C9912A", fontFamily: "system-ui" }}>
+              {t.myJourneys}
+            </span>
+          </button>
+          {mostrarCompra && (
+            <button
+              onClick={onComprar}
+              className="flex items-center gap-1.5 text-[12px] px-3.5 py-2 rounded-full shrink-0"
+              style={{ background: "#C9912A", color: "#1B2A4A", fontFamily: "system-ui", fontWeight: 700 }}
+            >
+              <Lock size={12} color="#1B2A4A" />
+              {t.desbloquearBoton} · {t.opcionRecorridoPrecio}
+            </button>
+          )}
+        </div>
         <p className="text-[11px] tracking-[0.2em] uppercase" style={{ color: "#9A8158", fontFamily: "system-ui" }}>
           {t.journeyLabel}
         </p>
@@ -4722,7 +4732,7 @@ function Recorrido({ modulo, completadas, premium, onAbrir, onVolver, t }) {
                     )}
                   </div>
                   <div className="max-w-[155px]" style={{ textAlign: lado === "left" ? "left" : "right" }}>
-                    <p className="text-[10px] uppercase tracking-wide" style={{ color: "#9A8158", fontFamily: "system-ui" }}>
+                    <p className="uppercase tracking-wide" style={{ fontSize: 10, color: "#9A8158", fontFamily: "system-ui" }}>
                       {e.sub} · {e.duracion}
                     </p>
                     <p className="text-[15px] leading-tight" style={{ color: "#1B2A4A" }}>
@@ -4737,6 +4747,23 @@ function Recorrido({ modulo, completadas, premium, onAbrir, onVolver, t }) {
       </div>
 
       <div className="px-6 mt-10 flex flex-col gap-3">
+        {mostrarCompra && (
+          <div className="rounded-2xl p-5 text-center" style={{ background: "#1B2A4A" }}>
+            <p className="text-[16px] mb-1" style={{ color: "#F6F1E4" }}>
+              {t.desbloquearFinalTitulo}
+            </p>
+            <p className="text-[12.5px] mb-4" style={{ color: "rgba(246,241,228,0.75)", fontFamily: "system-ui" }}>
+              {t.desbloquearFinalTexto}
+            </p>
+            <button
+              onClick={onComprar}
+              className="w-full py-3 rounded-full"
+              style={{ background: "#C9912A", color: "#1B2A4A", fontFamily: "system-ui", fontWeight: 700 }}
+            >
+              {t.desbloquearBoton} · {t.opcionRecorridoPrecio}
+            </button>
+          </div>
+        )}
         <p className="text-[11px] text-center" style={{ color: "#9A8158", fontFamily: "system-ui" }}>
           {t.freeDisclaimer}
         </p>
@@ -4874,7 +4901,7 @@ function Sesion({ estacion, onCerrar, onCompletar, t }) {
           <ChevronLeft color="#F6F1E4" size={22} />
         </button>
         <div>
-          <p className="text-[10px] uppercase tracking-wide" style={{ color: "#C9912A", fontFamily: "system-ui" }}>
+          <p className="uppercase tracking-wide" style={{ fontSize: 10, color: "#C9912A", fontFamily: "system-ui" }}>
             {estacion.sub}
           </p>
           <h2 className="text-lg" style={{ color: "#F6F1E4" }}>
