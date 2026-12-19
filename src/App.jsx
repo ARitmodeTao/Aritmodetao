@@ -7,9 +7,19 @@ import {
 // Pega aquí tu enlace de pago de Stripe (Payment Link), ej:
 // "https://buy.stripe.com/aBc1234xyz"
 const STRIPE_PAYMENT_LINK = "https://buy.stripe.com/dRm3cvd1IeEUgw22Wib3q00";
-// Recorrido individual (4,99€, pago único)
-const STRIPE_RECORRIDO_LINK = "https://buy.stripe.com/7sY8wPe5M2WccfM1Seb3q01";
-// Acceso completo (19,99€, pago único)
+// Recorrido individual (19,90€, pago único) — desde diciembre de 2026
+const STRIPE_RECORRIDO_LINK = "https://buy.stripe.com/5kQ28r6Dk2Wc3Jg40mb3q03";
+// Pack de 3 recorridos (47,90€, pago único). Un solo enlace para todos los
+// packs: el pack concreto viaja como client_reference_id (ver PACKS).
+const STRIPE_PACK_LINK = "https://buy.stripe.com/dRmcN56Dk2Wcgw240mb3q04";
+// Packs temáticos. El id viaja a Stripe como client_reference_id y vuelve
+// en recorridosComprados; desbloquea los tres recorridos de la lista.
+const PACKS = [
+  { id: "pack-mujer", modulos: ["menstruacion-menopausia", "retencion-liquidos", "digestiones-pesadas"] },
+  { id: "pack-energia", modulos: ["falta-energia", "vitalidad-sexual", "longevidad"] },
+];
+// Acceso completo (19,99€, pago único) — YA NO SE VENDE. Se mantiene para
+// que quien lo compró conserve su acceso (ver FULL_ACCESS_MODULE_IDS).
 const STRIPE_FULLACCESS_LINK = "https://buy.stripe.com/8x24gzgdU68ocfM0Oab3q02";
 // Recorridos incluidos en el "Acceso completo" — es una lista fija, no se
 // actualiza cuando se añadan recorridos nuevos (así se cumple la promesa de
@@ -3346,7 +3356,7 @@ const TRADUCCIONES = {
     codigo: "ES",
     demoPremiumOn: "✓ Cuenta Premium activa",
     demoPremiumOff: "Modo demo: simular Premium",
-    restorePurchase: "¿Ya eres Premium? Restaurar",
+    restorePurchase: "¿Ya compraste? Recuperar mis recorridos",
     manageSubscription: "Gestionar mi suscripción",
     logOut: "Cerrar sesión",
     howItWorks: "Cómo funciona",
@@ -3376,11 +3386,11 @@ const TRADUCCIONES = {
     planGratisPrecio: "0 €",
     planGratisDesc: "La introducción y la 1ª sesión de cada recorrido, siempre disponibles.",
     planRecorridoTitulo: "Un recorrido",
-    planRecorridoPrecio: "4,99 € pago único",
+    planRecorridoPrecio: "19,90 € pago único",
     planRecorridoDesc: "Acceso de por vida a un recorrido completo, a tu elección.",
-    planCompletoTitulo: "Acceso completo",
-    planCompletoPrecio: "19,99 € pago único",
-    planCompletoDesc: "Acceso de por vida a todos los recorridos disponibles hoy. No incluye recorridos añadidos más adelante.",
+    planCompletoTitulo: "Pack de 3 recorridos",
+    planCompletoPrecio: "47,90 € pago único",
+    planCompletoDesc: "Tres recorridos que se complementan, con un 20 % de descuento: Mujer y ciclos (Ciclos Femeninos, Retención de Líquidos y Digestiones Pesadas) o Energía y vitalidad (Falta de Energía, Vitalidad Sexual y Longevidad).",
     planSuscripcionDesc: "Todo, para siempre — más contenido VIP en exclusiva: vídeos cortos sobre temas específicos, acceso a futuras clases en directo, y sé la primera en recibir cada novedad.",
     precioTitulo: "Suscripción mensual",
     precioPorMes: "al mes",
@@ -3399,14 +3409,14 @@ const TRADUCCIONES = {
     compartir: "Compartir",
     compartirTexto: "Descubre \"QiGong Balance\" — recorridos de Qi Gong guiados en vídeo y audio, para recuperar energía y calma en solo 15-20 minutos al día.",
     compartirCopiado: "Enlace copiado. ¡Ya puedes pegarlo donde quieras!",
-    restaurarNoEncontrado: "No hemos encontrado ninguna suscripción activa con ese email.",
+    restaurarNoEncontrado: "No hemos encontrado compras con ese email.",
     emailLabel: "Tu email",
     emailInvalido: "Escribe un email válido.",
     errorPago: "No se pudo iniciar el pago. Inténtalo de nuevo.",
     cargandoPago: "Conectando con el pago…",
-    elegirOpcionDesc: "Elige cómo quieres acceder a este recorrido.",
+    elegirOpcionDesc: "Elige cómo quieres acceder a este recorrido. Pago único, sin suscripción.",
     opcionRecorridoTitulo: "Este recorrido",
-    opcionRecorridoPrecio: "4,99 €",
+    opcionRecorridoPrecio: "19,90 €",
     opcionRecorridoDesc: "Pago único. Acceso de por vida a este recorrido.",
     opcionCompletoTitulo: "Acceso completo",
     opcionCompletoPrecio: "19,99 €",
@@ -3414,6 +3424,12 @@ const TRADUCCIONES = {
     opcionSuscripcionTitulo: "Suscripción",
     opcionSuscripcionPrecio: "6,99 €/mes",
     opcionSuscripcionDesc: "Todo, incluidas las novedades futuras, más contenido VIP y acceso prioritario. Cancela cuando quieras.",
+    opcionPackPrecio: "47,90 €",
+    opcionPackDesc: (incluye) => `Pago único. Incluye ${incluye}, con un 20 % de descuento.`,
+    packs: {
+      "pack-mujer": { nombre: "Pack Mujer y ciclos", incluye: "Ciclos Femeninos, Retención de Líquidos y Digestiones Pesadas" },
+      "pack-energia": { nombre: "Pack Energía y vitalidad", incluye: "Falta de Energía, Vitalidad Sexual y Longevidad" },
+    },
     continuarPago: "Continuar al pago",
     aceptoPoliticaTexto: "He leído y acepto la Política de Privacidad",
     verPoliticaLink: "Ver política",
@@ -3432,7 +3448,7 @@ const TRADUCCIONES = {
     disclaimerFooter: "Contenido preventivo y educativo. No sustituye diagnóstico ni tratamiento médico.",
     loadingProgress: "Cargando tu progreso…",
     journeyLabel: "Recorrido",
-    freeDisclaimer: "La introducción y la 1ª práctica son gratis. Desbloquea el resto por recorrido, con el acceso completo, o con la suscripción.",
+    freeDisclaimer: "La introducción y la 1ª práctica son gratis. Desbloquea el resto con este recorrido o con un pack: pago único, sin suscripción.",
     markCompleted: "Marcar sesión como completada",
     premiumContentTitle: (titulo) => `"${titulo}" es contenido Premium`,
     premiumDesc: "Desbloquea todos los recorridos completos, con audio guiado y seguimiento de tu progreso.",
@@ -3464,7 +3480,7 @@ const TRADUCCIONES = {
     codigo: "FR",
     demoPremiumOn: "✓ Compte Premium actif",
     demoPremiumOff: "Mode démo : simuler Premium",
-    restorePurchase: "Déjà Premium ? Restaurer",
+    restorePurchase: "Déjà acheté ? Récupérer mes parcours",
     manageSubscription: "Gérer mon abonnement",
     logOut: "Se déconnecter",
     howItWorks: "Comment ça marche",
@@ -3494,11 +3510,11 @@ const TRADUCCIONES = {
     planGratisPrecio: "0 €",
     planGratisDesc: "L'introduction et la 1ère séance de chaque parcours, toujours disponibles.",
     planRecorridoTitulo: "Un parcours",
-    planRecorridoPrecio: "4,99 € paiement unique",
+    planRecorridoPrecio: "19,90 € paiement unique",
     planRecorridoDesc: "Accès à vie à un parcours complet, au choix.",
-    planCompletoTitulo: "Accès complet",
-    planCompletoPrecio: "19,99 € paiement unique",
-    planCompletoDesc: "Accès à vie à tous les parcours disponibles aujourd'hui. N'inclut pas les parcours ajoutés plus tard.",
+    planCompletoTitulo: "Pack de 3 parcours",
+    planCompletoPrecio: "47,90 € paiement unique",
+    planCompletoDesc: "Trois parcours complémentaires, avec 20 % de réduction : Femme et cycles (Cycles Féminins, Rétention d'Eau et Digestions Lourdes) ou Énergie et vitalité (Manque d'Énergie, Vitalité Sexuelle et Longévité).",
     planSuscripcionDesc: "Tout, pour toujours — plus du contenu VIP en exclusivité : petites vidéos sur des sujets spécifiques, accès aux futurs cours en direct, et sois la première à recevoir chaque nouveauté.",
     precioTitulo: "Abonnement mensuel",
     precioPorMes: "par mois",
@@ -3517,14 +3533,14 @@ const TRADUCCIONES = {
     compartir: "Partager",
     compartirTexto: "Découvre « QiGong Balance » — des parcours de Qi Gong guidés en vidéo et audio, pour retrouver énergie et calme en seulement 15-20 minutes par jour.",
     compartirCopiado: "Lien copié. Tu peux le coller où tu veux !",
-    restaurarNoEncontrado: "Aucun abonnement actif trouvé avec cet email.",
+    restaurarNoEncontrado: "Nous n'avons trouvé aucun achat avec cet email.",
     emailLabel: "Ton email",
     emailInvalido: "Saisis un email valide.",
     errorPago: "Impossible de démarrer le paiement. Réessaie.",
     cargandoPago: "Connexion au paiement…",
-    elegirOpcionDesc: "Choisis comment tu veux accéder à ce parcours.",
+    elegirOpcionDesc: "Choisis comment accéder à ce parcours. Paiement unique, sans abonnement.",
     opcionRecorridoTitulo: "Ce parcours",
-    opcionRecorridoPrecio: "4,99 €",
+    opcionRecorridoPrecio: "19,90 €",
     opcionRecorridoDesc: "Paiement unique. Accès à vie à ce parcours.",
     opcionCompletoTitulo: "Accès complet",
     opcionCompletoPrecio: "19,99 €",
@@ -3532,6 +3548,12 @@ const TRADUCCIONES = {
     opcionSuscripcionTitulo: "Abonnement",
     opcionSuscripcionPrecio: "6,99 €/mois",
     opcionSuscripcionDesc: "Tout, y compris les nouveautés futures, plus du contenu VIP et un accès prioritaire. Annule quand tu veux.",
+    opcionPackPrecio: "47,90 €",
+    opcionPackDesc: (incluye) => `Paiement unique. Comprend ${incluye}, avec 20 % de réduction.`,
+    packs: {
+      "pack-mujer": { nombre: "Pack Femme et cycles", incluye: "Cycles Féminins, Rétention d'Eau et Digestions Lourdes" },
+      "pack-energia": { nombre: "Pack Énergie et vitalité", incluye: "Manque d'Énergie, Vitalité Sexuelle et Longévité" },
+    },
     continuarPago: "Continuer vers le paiement",
     aceptoPoliticaTexto: "J'ai lu et j'accepte la Politique de Confidentialité",
     verPoliticaLink: "Voir la politique",
@@ -3550,7 +3572,7 @@ const TRADUCCIONES = {
     disclaimerFooter: "Contenu préventif et éducatif. Ne remplace pas un diagnostic ou un traitement médical.",
     loadingProgress: "Chargement de votre progression…",
     journeyLabel: "Parcours",
-    freeDisclaimer: "L'introduction et la 1ère pratique sont gratuites. Débloque le reste à l'unité, avec l'accès complet, ou avec l'abonnement.",
+    freeDisclaimer: "L'introduction et la 1re pratique sont gratuites. Débloque la suite avec ce parcours ou avec un pack : paiement unique, sans abonnement.",
     markCompleted: "Marquer la séance comme terminée",
     premiumContentTitle: (titulo) => `« ${titulo} » est un contenu Premium`,
     premiumDesc: "Débloquez tous les parcours complets, avec audio guidé et suivi de votre progression.",
@@ -3582,7 +3604,7 @@ const TRADUCCIONES = {
     codigo: "EN",
     demoPremiumOn: "✓ Premium account active",
     demoPremiumOff: "Demo mode: simulate Premium",
-    restorePurchase: "Already Premium? Restore",
+    restorePurchase: "Already bought? Restore my journeys",
     manageSubscription: "Manage my subscription",
     logOut: "Log out",
     howItWorks: "How it works",
@@ -3612,11 +3634,11 @@ const TRADUCCIONES = {
     planGratisPrecio: "€0",
     planGratisDesc: "The introduction and 1st session of every journey, always available.",
     planRecorridoTitulo: "One journey",
-    planRecorridoPrecio: "€4.99 one-time",
+    planRecorridoPrecio: "€19.90 one-time",
     planRecorridoDesc: "Lifetime access to one complete journey of your choice.",
-    planCompletoTitulo: "Full access",
-    planCompletoPrecio: "€19.99 one-time",
-    planCompletoDesc: "Lifetime access to all journeys available today. Doesn't include journeys added later.",
+    planCompletoTitulo: "Pack of 3 journeys",
+    planCompletoPrecio: "€47.90 one-time",
+    planCompletoDesc: "Three complementary journeys, 20% off: Women & cycles (Female Cycles, Fluid Retention and Heavy Digestion) or Energy & vitality (Low Energy, Sexual Vitality and Longevity).",
     planSuscripcionDesc: "All journeys, including ones added in the future, while your subscription is active.",
     precioTitulo: "Monthly subscription",
     precioPorMes: "per month",
@@ -3633,14 +3655,14 @@ const TRADUCCIONES = {
     compartir: "Share",
     compartirTexto: "Discover \"QiGong Balance\" — guided Qi Gong journeys in video and audio, to restore energy and calm in just 15-20 minutes a day.",
     compartirCopiado: "Link copied. You can paste it anywhere now!",
-    restaurarNoEncontrado: "We couldn't find an active subscription with that email.",
+    restaurarNoEncontrado: "We couldn't find any purchase with that email.",
     emailLabel: "Your email",
     emailInvalido: "Enter a valid email.",
     errorPago: "Couldn't start the payment. Try again.",
     cargandoPago: "Connecting to payment…",
-    elegirOpcionDesc: "Choose how you'd like to access this journey.",
+    elegirOpcionDesc: "Choose how you'd like to access this journey. One-time payment, no subscription.",
     opcionRecorridoTitulo: "This journey",
-    opcionRecorridoPrecio: "€4.99",
+    opcionRecorridoPrecio: "€19.90",
     opcionRecorridoDesc: "One-time payment. Lifetime access to this journey.",
     opcionCompletoTitulo: "Full access",
     opcionCompletoPrecio: "€19.99",
@@ -3648,6 +3670,12 @@ const TRADUCCIONES = {
     opcionSuscripcionTitulo: "Subscription",
     opcionSuscripcionPrecio: "€6.99/mo",
     opcionSuscripcionDesc: "Everything, including future additions. Cancel anytime.",
+    opcionPackPrecio: "€47.90",
+    opcionPackDesc: (incluye) => `One-time payment. Includes ${incluye}, 20% off.`,
+    packs: {
+      "pack-mujer": { nombre: "Women & cycles pack", incluye: "Female Cycles, Fluid Retention and Heavy Digestion" },
+      "pack-energia": { nombre: "Energy & vitality pack", incluye: "Low Energy, Sexual Vitality and Longevity" },
+    },
     continuarPago: "Continue to payment",
     aceptoPoliticaTexto: "I have read and accept the Privacy Policy",
     verPoliticaLink: "View policy",
@@ -3666,7 +3694,7 @@ const TRADUCCIONES = {
     disclaimerFooter: "Preventive and educational content. Not a substitute for medical diagnosis or treatment.",
     loadingProgress: "Loading your progress…",
     journeyLabel: "Journey",
-    freeDisclaimer: "The introduction and 1st practice are free. Unlock the rest per journey, with full access, or with a subscription.",
+    freeDisclaimer: "The introduction and 1st practice are free. Unlock the rest with this journey or a pack: one-time payment, no subscription.",
     markCompleted: "Mark session as completed",
     premiumContentTitle: (titulo) => `"${titulo}" is Premium content`,
     premiumDesc: "Unlock all complete journeys, with guided audio and progress tracking.",
@@ -3698,7 +3726,7 @@ const TRADUCCIONES = {
     codigo: "DE",
     demoPremiumOn: "✓ Premium-Konto aktiv",
     demoPremiumOff: "Demo-Modus: Premium simulieren",
-    restorePurchase: "Bereits Premium? Wiederherstellen",
+    restorePurchase: "Schon gekauft? Meine Programme wiederherstellen",
     manageSubscription: "Abo verwalten",
     logOut: "Abmelden",
     howItWorks: "So funktioniert's",
@@ -3728,11 +3756,11 @@ const TRADUCCIONES = {
     planGratisPrecio: "0 €",
     planGratisDesc: "Die Einführung und die 1. Sitzung jedes Programms, immer verfügbar.",
     planRecorridoTitulo: "Ein Programm",
-    planRecorridoPrecio: "4,99 € einmalig",
+    planRecorridoPrecio: "19,90 € einmalig",
     planRecorridoDesc: "Lebenslanger Zugang zu einem vollständigen Programm deiner Wahl.",
-    planCompletoTitulo: "Voller Zugang",
-    planCompletoPrecio: "19,99 € einmalig",
-    planCompletoDesc: "Lebenslanger Zugang zu allen heute verfügbaren Programmen. Später hinzugefügte Programme sind nicht enthalten.",
+    planCompletoTitulo: "Paket mit 3 Programmen",
+    planCompletoPrecio: "47,90 € einmalig",
+    planCompletoDesc: "Drei Programme, die sich ergänzen, 20 % günstiger: Frau & Zyklus (Weiblicher Zyklus, Wassereinlagerungen und Schwere Verdauung) oder Energie & Vitalität (Energiemangel, Sexuelle Vitalität und Langlebigkeit).",
     planSuscripcionDesc: "Alle Programme, einschließlich zukünftig hinzugefügter, solange dein Abo aktiv ist.",
     precioTitulo: "Monatsabo",
     precioPorMes: "pro Monat",
@@ -3749,14 +3777,14 @@ const TRADUCCIONES = {
     compartir: "Teilen",
     compartirTexto: "Entdecke „QiGong Balance\" — geführte Qi-Gong-Programme in Video und Audio, um in nur 15-20 Minuten am Tag Energie und Ruhe zurückzugewinnen.",
     compartirCopiado: "Link kopiert. Du kannst ihn jetzt überall einfügen!",
-    restaurarNoEncontrado: "Wir haben kein aktives Abo mit dieser E-Mail gefunden.",
+    restaurarNoEncontrado: "Wir haben keinen Kauf mit dieser E-Mail gefunden.",
     emailLabel: "Deine E-Mail",
     emailInvalido: "Gib eine gültige E-Mail ein.",
     errorPago: "Zahlung konnte nicht gestartet werden. Versuch es erneut.",
     cargandoPago: "Verbindung zur Zahlung…",
-    elegirOpcionDesc: "Wähle, wie du auf dieses Programm zugreifen möchtest.",
+    elegirOpcionDesc: "Wähle, wie du auf dieses Programm zugreifen möchtest. Einmalzahlung, kein Abo.",
     opcionRecorridoTitulo: "Dieses Programm",
-    opcionRecorridoPrecio: "4,99 €",
+    opcionRecorridoPrecio: "19,90 €",
     opcionRecorridoDesc: "Einmalzahlung. Lebenslanger Zugang zu diesem Programm.",
     opcionCompletoTitulo: "Voller Zugang",
     opcionCompletoPrecio: "19,99 €",
@@ -3764,6 +3792,12 @@ const TRADUCCIONES = {
     opcionSuscripcionTitulo: "Abo",
     opcionSuscripcionPrecio: "6,99 €/Monat",
     opcionSuscripcionDesc: "Alles, inklusive zukünftiger Ergänzungen. Jederzeit kündbar.",
+    opcionPackPrecio: "47,90 €",
+    opcionPackDesc: (incluye) => `Einmalzahlung. Enthält ${incluye}, 20 % günstiger.`,
+    packs: {
+      "pack-mujer": { nombre: "Paket Frau & Zyklus", incluye: "Weiblicher Zyklus, Wassereinlagerungen und Schwere Verdauung" },
+      "pack-energia": { nombre: "Paket Energie & Vitalität", incluye: "Energiemangel, Sexuelle Vitalität und Langlebigkeit" },
+    },
     continuarPago: "Weiter zur Zahlung",
     aceptoPoliticaTexto: "Ich habe die Datenschutzrichtlinie gelesen und akzeptiere sie",
     verPoliticaLink: "Richtlinie ansehen",
@@ -3782,7 +3816,7 @@ const TRADUCCIONES = {
     disclaimerFooter: "Präventiver und pädagogischer Inhalt. Kein Ersatz für ärztliche Diagnose oder Behandlung.",
     loadingProgress: "Dein Fortschritt wird geladen…",
     journeyLabel: "Programm",
-    freeDisclaimer: "Die Einführung und die 1. Übung sind kostenlos. Schalte den Rest einzeln, mit vollem Zugang oder mit einem Abo frei.",
+    freeDisclaimer: "Die Einführung und die 1. Übung sind kostenlos. Schalte den Rest mit diesem Programm oder einem Paket frei: Einmalzahlung, kein Abo.",
     markCompleted: "Sitzung als abgeschlossen markieren",
     premiumContentTitle: (titulo) => `„${titulo}" ist Premium-Inhalt`,
     premiumDesc: "Schalte alle vollständigen Programme frei, mit geführtem Audio und Fortschrittsverfolgung.",
@@ -3913,6 +3947,7 @@ export default function QigongApp() {
     if (premium) return true;
     if (accesoCompleto && FULL_ACCESS_MODULE_IDS.includes(moduloId)) return true;
     if (recorridosComprados.includes(moduloId)) return true;
+    if (PACKS.some((p) => recorridosComprados.includes(p.id) && p.modulos.includes(moduloId))) return true;
     return false;
   };
 
@@ -4275,7 +4310,7 @@ function ComoFunciona({ t, onContinuar, textoBoton }) {
             </p>
           </div>
 
-          {/* Acceso completo (pago único) */}
+          {/* Pack de 3 recorridos (pago único) */}
           <div className="rounded-2xl p-4 relative" style={{ background: "#FFFFFF", border: "1px solid #E4DCC6" }}>
             <div className="flex items-baseline justify-between mb-2">
               <p className="text-[14px]" style={{ color: "#1B2A4A", fontFamily: "system-ui", fontWeight: 700 }}>
@@ -4288,31 +4323,6 @@ function ComoFunciona({ t, onContinuar, textoBoton }) {
             <p className="text-[12.5px] leading-snug" style={{ color: "#5C6B7A", fontFamily: "system-ui" }}>
               {t.planCompletoDesc}
             </p>
-          </div>
-
-          {/* Suscripción — destacada, es la que funciona ya */}
-          <div className="rounded-2xl p-4" style={{ background: "#1B2A4A", border: "1px solid #1B2A4A" }}>
-            <div className="flex items-baseline justify-between mb-2">
-              <p className="text-[14px]" style={{ color: "#F6F1E4", fontFamily: "system-ui", fontWeight: 700 }}>
-                {t.precioTitulo}
-              </p>
-              <p className="text-[13px]" style={{ color: "#C9912A", fontFamily: "system-ui", fontWeight: 600 }}>
-                6,99 € {t.precioPorMes}
-              </p>
-            </div>
-            <p className="text-[12.5px] leading-snug mb-3" style={{ color: "rgba(246,241,228,0.75)", fontFamily: "system-ui" }}>
-              {t.planSuscripcionDesc}
-            </p>
-            <div className="flex flex-col gap-1.5">
-              {t.precioLista.map((linea) => (
-                <div key={linea} className="flex items-center gap-2">
-                  <Check size={13} color="#C9912A" />
-                  <span className="text-[12px]" style={{ color: "rgba(246,241,228,0.85)", fontFamily: "system-ui" }}>
-                    {linea}
-                  </span>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
 
@@ -5188,19 +5198,18 @@ function PoliticaPrivacidadModal({ idioma, t, onCerrar }) {
 function Paywall({ estacion, moduloId, onCerrar, t, emailInicial, onEmailConfirmado, idioma }) {
   const [email, setEmail] = useState(emailInicial || "");
   const [error, setError] = useState("");
-  const [opcion, setOpcion] = useState("recorrido"); // "recorrido" | "completo" | "suscripcion"
+  const [opcion, setOpcion] = useState("recorrido"); // "recorrido" | "pack"
+  const pack = PACKS.find((p) => p.modulos.includes(moduloId));
   const [aceptaPolitica, setAceptaPolitica] = useState(false);
   const [mostrarPolitica, setMostrarPolitica] = useState(false);
 
   const enlacePorOpcion = {
     recorrido: STRIPE_RECORRIDO_LINK,
-    completo: STRIPE_FULLACCESS_LINK,
-    suscripcion: STRIPE_PAYMENT_LINK,
+    pack: STRIPE_PACK_LINK,
   };
   const referenciaPorOpcion = {
     recorrido: moduloId || "",
-    completo: "acceso-completo",
-    suscripcion: "",
+    pack: pack ? pack.id : "",
   };
 
   const irAPagar = () => {
@@ -5222,16 +5231,21 @@ function Paywall({ estacion, moduloId, onCerrar, t, emailInicial, onEmailConfirm
     const params = new URLSearchParams();
     params.set("prefilled_email", email);
     const referencia = referenciaPorOpcion[opcion];
-    if (referencia) params.set("client_reference_id", referencia);
+    if (!referencia) {
+      setError(t.errorPago);
+      return;
+    }
+    params.set("client_reference_id", referencia);
     const separador = enlace.includes("?") ? "&" : "?";
     window.location.href = `${enlace}${separador}${params.toString()}`;
   };
 
   const opciones = [
     { id: "recorrido", titulo: t.opcionRecorridoTitulo, precio: t.opcionRecorridoPrecio, desc: t.opcionRecorridoDesc },
-    { id: "completo", titulo: t.opcionCompletoTitulo, precio: t.opcionCompletoPrecio, desc: t.opcionCompletoDesc },
-    { id: "suscripcion", titulo: t.opcionSuscripcionTitulo, precio: t.opcionSuscripcionPrecio, desc: t.opcionSuscripcionDesc },
   ];
+  if (pack && t.packs && t.packs[pack.id]) {
+    opciones.push({ id: "pack", titulo: t.packs[pack.id].nombre, precio: t.opcionPackPrecio, desc: t.opcionPackDesc(t.packs[pack.id].incluye) });
+  }
 
   return (
     <div className="min-h-screen flex flex-col justify-end" style={{ background: "rgba(15,27,45,0.55)" }}>
