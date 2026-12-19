@@ -3863,6 +3863,23 @@ function SelectorIdioma({ idioma, onCambiar, oscuro }) {
   );
 }
 
+const ESTILO_ESCRITORIO = `
+@media (min-width: 768px) {
+  .qg-shell { max-width: none !important; }
+  .qg-w { padding-left: max(24px, calc((100% - 1040px) / 2)) !important; padding-right: max(24px, calc((100% - 1040px) / 2)) !important; }
+  .qg-r { padding-left: max(24px, calc((100% - 720px) / 2)) !important; padding-right: max(24px, calc((100% - 720px) / 2)) !important; }
+  .qg-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .qg-path { max-width: 420px; margin-left: auto; margin-right: auto; }
+  .qg-narrow { max-width: 520px; margin-left: auto !important; margin-right: auto !important; }
+  .qg-sheetwrap { justify-content: center !important; align-items: center; padding: 24px; }
+  .qg-sheet { width: 100%; max-width: 480px; border-radius: 24px !important; }
+  .qg-img { width: 45% !important; max-width: 360px; }
+}
+@media (min-width: 1100px) {
+  .qg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+`;
+
 export default function QigongApp() {
   const [vista, setVista] = useState("modulos"); // modulos | recorrido | sesion | paywall
   const [moduloActivo, setModuloActivo] = useState(null);
@@ -4006,8 +4023,9 @@ export default function QigongApp() {
 
   return (
     <div className="min-h-screen w-full flex justify-center" style={{ background: "#0F1B2D" }}>
+      <style>{ESTILO_ESCRITORIO}</style>
       <div
-        className="w-full max-w-sm min-h-screen relative overflow-hidden"
+        className="qg-shell w-full max-w-sm min-h-screen relative overflow-hidden"
         style={{ background: "#F6F1E4", fontFamily: "'Georgia', serif" }}
       >
         {!cargado ? (
@@ -4108,7 +4126,7 @@ export default function QigongApp() {
 // ---------------------------------------------------------------------
 function AvisoMedico({ onAceptar, t, idioma, onCambiarIdioma }) {
   return (
-    <div className="min-h-screen flex flex-col justify-center px-7 py-10" style={{ background: "#F6F1E4" }}>
+    <div className="qg-r min-h-screen flex flex-col justify-center px-7 py-10" style={{ background: "#F6F1E4" }}>
       <div className="flex justify-center mb-4">
         <SelectorIdioma idioma={idioma} onCambiar={onCambiarIdioma} oscuro={false} />
       </div>
@@ -4196,7 +4214,7 @@ function ComoFunciona({ t, onContinuar, textoBoton }) {
   return (
     <div className="min-h-screen overflow-y-auto" style={{ background: "#F6F1E4" }}>
       <div
-        className="px-7 pt-10 pb-9 text-center"
+        className="qg-r px-7 pt-10 pb-9 text-center"
         style={{ background: "linear-gradient(180deg,#16243C 0%,#1B2A4A 100%)" }}
       >
         <div className="flex justify-center mb-5">
@@ -4210,7 +4228,7 @@ function ComoFunciona({ t, onContinuar, textoBoton }) {
         </p>
       </div>
 
-      <div className="px-7 py-8">
+      <div className="qg-r px-7 py-8">
         <p className="text-[11px] uppercase tracking-wide mb-3" style={{ color: "#9A8158", fontFamily: "system-ui" }}>
           {t.queEsUnRecorridoTitulo}
         </p>
@@ -4342,7 +4360,7 @@ function Beneficios({ onContinuar, t, idioma, onCambiarIdioma }) {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col justify-center px-7 py-10" style={{ background: "#F6F1E4" }}>
+    <div className="qg-r min-h-screen flex flex-col justify-center px-7 py-10" style={{ background: "#F6F1E4" }}>
       <div className="flex justify-center mb-4">
         <SelectorIdioma idioma={idioma} onCambiar={onCambiarIdioma} oscuro={false} />
       </div>
@@ -4447,7 +4465,7 @@ function Modulos({ modulos, proximos, completadas, premium, onAbrir, onAbrirComo
   return (
     <div className="pb-12">
       <div
-        className="px-6 pt-10 pb-8 relative"
+        className="qg-w px-6 pt-10 pb-8 relative"
         style={{ background: "linear-gradient(180deg,#16243C 0%,#1B2A4A 100%)" }}
       >
         <div className="flex items-center justify-between mb-3">
@@ -4546,7 +4564,7 @@ function Modulos({ modulos, proximos, completadas, premium, onAbrir, onAbrirComo
         )}
       </div>
 
-      <div className="px-6 pt-7">
+      <div className="qg-w px-6 pt-7">
         <div className="flex items-center justify-between mb-1">
           <p className="text-[11px] tracking-[0.2em] uppercase" style={{ color: "#9A8158", fontFamily: "system-ui" }}>
             {t.myJourneys}
@@ -4563,7 +4581,7 @@ function Modulos({ modulos, proximos, completadas, premium, onAbrir, onAbrirComo
           {t.chooseYourPractice}
         </h2>
 
-        <div className="flex flex-col gap-4">
+        <div className="qg-grid flex flex-col gap-4">
           {modulos.map((m) => {
             const hechas = (completadas[m.id] || []).length;
             const total = m.estaciones.length;
@@ -4601,7 +4619,7 @@ function Modulos({ modulos, proximos, completadas, premium, onAbrir, onAbrirComo
             <p className="text-[11px] tracking-[0.2em] uppercase mb-3" style={{ color: "#9A8158", fontFamily: "system-ui" }}>
               {t.comingSoon}
             </p>
-            <div className="flex flex-col gap-2.5">
+            <div className="qg-grid flex flex-col gap-2.5">
               {proximos.map((p) => (
                 <div
                   key={p.id}
@@ -4647,7 +4665,7 @@ function Recorrido({ modulo, completadas, premium, onAbrir, onVolver, onComprar,
   return (
     <div className="pb-12">
       <div
-        className="px-6 pt-10 pb-7 relative"
+        className="qg-w px-6 pt-10 pb-7 relative"
         style={{ background: "linear-gradient(180deg,#16243C 0%,#1B2A4A 100%)" }}
       >
         <div className="flex items-center justify-between gap-3 mb-4">
@@ -4679,7 +4697,7 @@ function Recorrido({ modulo, completadas, premium, onAbrir, onVolver, onComprar,
         </p>
       </div>
 
-      <div className="relative px-6 pt-9">
+      <div className="qg-path relative px-6 pt-9">
         <svg
           className="absolute left-0 top-0 pointer-events-none"
           width="100%"
@@ -4746,7 +4764,7 @@ function Recorrido({ modulo, completadas, premium, onAbrir, onVolver, onComprar,
         </div>
       </div>
 
-      <div className="px-6 mt-10 flex flex-col gap-3">
+      <div className="qg-narrow px-6 mt-10 flex flex-col gap-3">
         {mostrarCompra && (
           <div className="rounded-2xl p-5 text-center" style={{ background: "#1B2A4A" }}>
             <p className="text-[16px] mb-1" style={{ color: "#F6F1E4" }}>
@@ -4896,7 +4914,7 @@ function Taijitu() {
 function Sesion({ estacion, onCerrar, onCompletar, t }) {
   return (
     <div className="min-h-screen flex flex-col" style={{ background: "#F6F1E4" }}>
-      <div className="px-5 pt-8 pb-5 flex items-center gap-3" style={{ background: "#1B2A4A" }}>
+      <div className="qg-r px-5 pt-8 pb-5 flex items-center gap-3" style={{ background: "#1B2A4A" }}>
         <button onClick={onCerrar} className="p-1">
           <ChevronLeft color="#F6F1E4" size={22} />
         </button>
@@ -4910,13 +4928,13 @@ function Sesion({ estacion, onCerrar, onCompletar, t }) {
         </div>
       </div>
 
-      <div className="flex-1 px-6 py-7 flex flex-col gap-6">
+      <div className="qg-r flex-1 px-6 py-7 flex flex-col gap-6">
         {estacion.imagen ? (
           <>
             <img
               src={`/images/${estacion.imagen}`}
               alt={estacion.titulo}
-              className="rounded-2xl shadow-md mx-auto"
+              className="qg-img rounded-2xl shadow-md mx-auto"
               style={{ display: "block", width: "65%", background: "#FFFFFF", border: "1px solid #E4DCC6" }}
             />
 
@@ -5037,7 +5055,7 @@ function Sesion({ estacion, onCerrar, onCompletar, t }) {
         )}
       </div>
 
-      <div className="px-6 pb-9">
+      <div className="qg-r px-6 pb-9">
         <button
           onClick={() => onCompletar(estacion.id)}
           className="w-full py-3.5 rounded-full flex items-center justify-center gap-2"
@@ -5182,10 +5200,10 @@ function PoliticaPrivacidadModal({ idioma, t, onCerrar }) {
   const contenido = POLITICA_PRIVACIDAD[idioma] || POLITICA_PRIVACIDAD.es;
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col justify-end"
+      className="qg-sheetwrap fixed inset-0 z-50 flex flex-col justify-end"
       style={{ background: "rgba(15,27,45,0.55)" }}
     >
-      <div className="rounded-t-3xl px-7 pt-7 pb-9 max-h-[85vh] overflow-y-auto" style={{ background: "#F6F1E4" }}>
+      <div className="qg-sheet rounded-t-3xl px-7 pt-7 pb-9 max-h-[85vh] overflow-y-auto" style={{ background: "#F6F1E4" }}>
         <div className="flex justify-between items-start mb-4">
           <h2 className="text-xl" style={{ color: "#1B2A4A", fontFamily: "system-ui", fontWeight: 700 }}>
             {t.politicaPrivacidadTitulo}
@@ -5275,8 +5293,8 @@ function Paywall({ estacion, moduloId, onCerrar, t, emailInicial, onEmailConfirm
   }
 
   return (
-    <div className="min-h-screen flex flex-col justify-end" style={{ background: "rgba(15,27,45,0.55)" }}>
-      <div className="rounded-t-3xl px-7 pt-7 pb-9 max-h-[92vh] overflow-y-auto" style={{ background: "#F6F1E4" }}>
+    <div className="qg-sheetwrap min-h-screen flex flex-col justify-end" style={{ background: "rgba(15,27,45,0.55)" }}>
+      <div className="qg-sheet rounded-t-3xl px-7 pt-7 pb-9 max-h-[92vh] overflow-y-auto" style={{ background: "#F6F1E4" }}>
         <div className="flex justify-between items-start mb-5">
           <Taijitu />
           <button onClick={onCerrar}>
