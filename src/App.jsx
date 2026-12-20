@@ -3895,6 +3895,10 @@ export default function QigongApp() {
   const [comoFuncionaOnboardingVista, setComoFuncionaOnboardingVista] = useState(false);
   const [idioma, setIdioma] = useState("es");
   const [cargado, setCargado] = useState(false);
+  // Enlace directo desde la web: ?curso=<id>, ?pack=<id>, &comprar=1, &lang=fr
+  const [enlacePendiente, setEnlacePendiente] = useState(null);
+  const [opcionInicialPago, setOpcionInicialPago] = useState("recorrido");
+  const [comprobacionHecha, setComprobacionHecha] = useState(false);
 
   useEffect(() => {
     try {
@@ -3946,6 +3950,7 @@ export default function QigongApp() {
       return false;
     } finally {
       setComprobandoPremium(false);
+      setComprobacionHecha(true);
     }
   };
 
@@ -3965,6 +3970,18 @@ export default function QigongApp() {
   useEffect(() => {
     if (!cargado) return;
     const params = new URLSearchParams(window.location.search);
+    const cursoParam = params.get("curso");
+    const packParam = params.get("pack");
+    const langParam = params.get("lang");
+    if (langParam && TRADUCCIONES[langParam] && MODULOS_POR_IDIOMA[langParam]) setIdioma(langParam);
+    if (cursoParam || packParam) {
+      setEnlacePendiente({ curso: cursoParam, pack: packParam, comprar: params.get("comprar") === "1" });
+      // Viene de la web: ya conoce el método, saltamos las pantallas de bienvenida
+      // (el aviso médico se sigue mostrando siempre la primera vez)
+      setIntroVista(true);
+      setComoFuncionaOnboardingVista(true);
+      window.history.replaceState({}, "", window.location.pathname);
+    }
     if (params.get("premium") === "exito") {
       comprobarPremium(email);
       window.history.replaceState({}, "", window.location.pathname);
@@ -4000,6 +4017,7 @@ export default function QigongApp() {
   const abrirEstacion = (estacion) => {
     const desbloqueado = estacion.free || (moduloActivo && moduloDesbloqueado(moduloActivo.id));
     if (!desbloqueado) {
+      setOpcionInicialPago("recorrido");
       setActiva(estacion);
       setVista("paywall");
       return;
@@ -4020,6 +4038,31 @@ export default function QigongApp() {
   const t = TRADUCCIONES[idioma] || TRADUCCIONES.es;
   const modulosActivos = MODULOS_POR_IDIOMA[idioma] || MODULOS_ES;
   const proximosActivos = PROXIMOS_POR_IDIOMA[idioma] || PROXIMOS_MODULOS_ES;
+
+  // Abre el curso (o el pago) del enlace de la web en cuanto se ha aceptado el aviso médico
+  useEffect(() => {
+    if (!cargado || !avisoAceptado || !enlacePendiente) return;
+    // Si hay email guardado, esperamos a saber qué cursos tiene ya comprados
+    if (email && !comprobacionHecha) return;
+    const { curso, pack, comprar } = enlacePendiente;
+    setEnlacePendiente(null);
+    const packElegido = pack ? PACKS.find((p) => p.id === pack) : null;
+    const idCurso = packElegido ? packElegido.modulos[0] : curso;
+    const modulo = modulosActivos.find((m) => m.id === idCurso);
+    if (!modulo) {
+      setVista("modulos");
+      return;
+    }
+    setModuloActivo(modulo);
+    if ((comprar || packElegido) && !moduloDesbloqueado(modulo.id)) {
+      setOpcionInicialPago(packElegido ? "pack" : "recorrido");
+      setActiva({ titulo: packElegido && t.packs && t.packs[packElegido.id] ? t.packs[packElegido.id].nombre : modulo.titulo });
+      setVista("paywall");
+    } else {
+      setVista("recorrido");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cargado, avisoAceptado, enlacePendiente, comprobacionHecha]);
 
   return (
     <div className="min-h-screen w-full flex justify-center" style={{ background: "#0F1B2D" }}>
@@ -4094,6 +4137,7 @@ export default function QigongApp() {
                 t={t}
                 onAbrir={abrirEstacion}
                 onComprar={() => {
+                  setOpcionInicialPago("recorrido");
                   setActiva({ titulo: moduloActivo.titulo });
                   setVista("paywall");
                 }}
@@ -4110,6 +4154,7 @@ export default function QigongApp() {
                 t={t}
                 idioma={idioma}
                 emailInicial={email}
+                opcionInicial={opcionInicialPago}
                 onEmailConfirmado={setEmail}
                 onCerrar={() => setVista("recorrido")}
               />
@@ -5240,11 +5285,11 @@ function PoliticaPrivacidadModal({ idioma, t, onCerrar }) {
 // ---------------------------------------------------------------------
 // Pantalla: Paywall
 // ---------------------------------------------------------------------
-function Paywall({ estacion, moduloId, onCerrar, t, emailInicial, onEmailConfirmado, idioma }) {
+function Paywall({ estacion, moduloId, onCerrar, t, emailInicial, onEmailConfirmado, idioma, opcionInicial }) {
   const [email, setEmail] = useState(emailInicial || "");
   const [error, setError] = useState("");
-  const [opcion, setOpcion] = useState("recorrido"); // "recorrido" | "pack"
   const pack = PACKS.find((p) => p.modulos.includes(moduloId));
+  const [opcion, setOpcion] = useState(opcionInicial === "pack" && pack ? "pack" : "recorrido"); // "recorrido" | "pack"
   const [aceptaPolitica, setAceptaPolitica] = useState(false);
   const [mostrarPolitica, setMostrarPolitica] = useState(false);
 
